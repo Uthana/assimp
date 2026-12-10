@@ -354,6 +354,11 @@ ADD_ASSIMP_IMPORTER( BVH
   AssetLib/BVH/BVHLoader.h
 )
 
+ADD_ASSIMP_IMPORTER( NPY
+  AssetLib/NPY/NPYLoader.cpp
+  AssetLib/NPY/NPYLoader.h
+)
+
 ADD_ASSIMP_IMPORTER( COLLADA
   AssetLib/Collada/ColladaHelper.cpp
   AssetLib/Collada/ColladaHelper.h
@@ -688,6 +693,10 @@ if (NOT ASSIMP_NO_EXPORT)
   ADD_ASSIMP_EXPORTER( BVH
     AssetLib/BVH/BVHExporter.h
     AssetLib/BVH/BVHExporter.cpp)
+
+  ADD_ASSIMP_EXPORTER( NPY
+    AssetLib/NPY/NPYExporter.h
+    AssetLib/NPY/NPYExporter.cpp)
 
   ADD_ASSIMP_EXPORTER( X
     AssetLib/X/XFileExporter.h
