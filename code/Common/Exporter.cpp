@@ -144,6 +144,9 @@ void ExportScenePbrt(const char*, IOSystem*, const aiScene*, const ExportPropert
 #ifndef ASSIMP_BUILD_NO_BVH_EXPORTER
 void ExportSceneBVH(const char*, IOSystem*, const aiScene*, const ExportProperties*);
 #endif
+#ifndef ASSIMP_BUILD_NO_NPY_EXPORTER
+void ExportSceneNPY(const char*, IOSystem*, const aiScene*, const ExportProperties*);
+#endif
 
 static void setupExporterArray(std::vector<Exporter::ExportFormatEntry> &exporters) {
 	(void)exporters;
@@ -235,6 +238,10 @@ static void setupExporterArray(std::vector<Exporter::ExportFormatEntry> &exporte
 
 #ifndef ASSIMP_BUILD_NO_BVH_EXPORTER
 	exporters.emplace_back("bvh", "Biovision BVH (MoCap)", "bvh", &ExportSceneBVH, 0);
+#endif
+
+#ifndef ASSIMP_BUILD_NO_NPY_EXPORTER
+	exporters.emplace_back("npy", "Poselib SkeletonState (NumPy pickle)", "npy", &ExportSceneNPY, 0);
 #endif
 }
 
